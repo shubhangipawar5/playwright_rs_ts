@@ -51,3 +51,7 @@ test('drag and drop', async ({ page }) => {
 })
 
 
+//report
+//npm install --save-dev @playwright/test allure-playwright
+// npx playwright test --grep='smoke' --reporter=line, allure-playwright. //npx playwright test --grep='smoke'
+//brew install allure// then run // allure generate ./allure-results --clean  //to generate and lean prev. reports

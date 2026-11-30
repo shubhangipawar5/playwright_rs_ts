@@ -268,3 +268,4 @@ With this setting, it uses 1 worker on CI. Locally, undefined lets Playwright ch
 
 By default, Playwright uses half of the machine’s logical CPU cores as its maximum worker count. For example, on an 8-core machine, it would use up to 4 workers.
 */
+//npx playwright codegen "weburl"
