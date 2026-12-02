@@ -5,19 +5,25 @@ import type { Page } from '@playwright/test';
 // import type is only for type checking; it doesn’t add runtime code.
 
 
-type LoginFixtures ={
-  loggedInPage : Page
+type LoginFixtures = {
+  loggedInPage: Page
 }
 //Defines the shape of our custom fixture.
 // It says loggedInPage will provide a Playwright Page object.
 
+type testdatfixtures = {
+  customtestdatafixture: {
+    username: string,
+    password: string
+  }
+}
 export const test = base.extend<LoginFixtures>({
   /*
   Creates a new test object by extending Playwright’s built-in test object.
 <LoginFixtures> tells TypeScript what custom fixture is being added.
 Exporting this lets test files import the extended test.
 */
-  loggedInPage: async({page}, use) =>{
+  loggedInPage: async ({ page }, use) => {
     /*
     - Defines the loggedInPage fixture.
 - Playwright provides the built-in page fixture to it.
@@ -38,7 +44,16 @@ The test runs while this fixture is active. When it finishes, Playwright continu
   },
 })
 
-export {expect};
+export const customtest = base.extend<testdatfixtures>({
+  customtestdatafixture: async ({ }, use) => {
+    await use({
+      username: 'rahulshettyacademy',
+      password: 'Learning@830$3mK2',
+    });
+  },
+});
+
+export { expect };
 
 
 

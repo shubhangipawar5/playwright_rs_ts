@@ -1,12 +1,13 @@
 import { Locator, Page } from '@playwright/test';
 
-class LoginPagePractise {
+class loginpagePractise {
 
     page: Page
     username: Locator
     password: Locator
     signbtn: Locator
     myuser: string
+    
 
     constructor(page: Page) {
         this.page = page
@@ -28,7 +29,7 @@ class LoginPagePractise {
     }
 }
 
-export default LoginPagePractise;
+export default loginpagePractise;
 
 /*
 constructor(private page: Page) {}

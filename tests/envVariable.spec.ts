@@ -81,4 +81,21 @@ Record<string, string | undefined> is a TypeScript type for an object:
 A lookup object maps a key to a value. In this example, the environment name is the key and its URL is the value:
 It’s like a small dictionary, so you can select a URL by environment name instead of writing a long chain of if statements or ternaries.
 
+
+
+
+
+
+
+
+test('inspect Playwright config', async ({ page }, testInfo) => {
+  console.log('Global test timeout:', testInfo.config.timeout);
+  console.log('Project name:', testInfo.project.name);
+  console.log('Project timeout:', testInfo.project.timeout);
+  console.log('Project use options:', testInfo.project.use);
+  console.log('Base URL:', testInfo.project.use.baseURL);
+
+  // testInfo is Playwright’s context object for the currently running test. It is passed as the second argument to a test callback:
+});
   */
+ 
