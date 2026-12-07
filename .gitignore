@@ -8,4 +8,7 @@ node_modules/
 /playwright/.auth/
 # Allure results
 allure-results/
+
+# Local secrets (never commit)
+.env.local
 /state.json/

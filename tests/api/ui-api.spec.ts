@@ -34,15 +34,39 @@ test.describe('ui-api mix', () => {
         await page.goto('https://rahulshettyacademy.com/client/');
     });
 
+    test('intercepting network response', async ({ page }) => {
+        await page.addInitScript((token) => {
+            window.localStorage.setItem('token', token);
+        }, appToken);
+        //before the page navigation we have to listen network request with intercept
+        const productsResponsePromise = page.waitForResponse((response) =>
+            response.url().includes('/api/ecom/product/get-all-products') &&
+            response.request().method() === 'POST'
+        );
 
-     test('save session, you have multiple test cases so login through ui and keep loggedin once , session saved for other tets cases to skip logi nec=xt time', async({page})=>{
+        // Trigger the action that loads products, or navigate to the page that loads them.
+        await page.goto('https://rahulshettyacademy.com/client/');
 
-     })
+        const productsResponse = await productsResponsePromise;
+        expect(productsResponse.ok()).toBeTruthy();
+
+        const products = await productsResponse.json();
+        console.log(products);
+
+
+    })
+
 
 
 });
 
+// In Playwright, page.route() intercepts matching network requests before they reach the server. It lets you:
 
+// Continue the real request
+// Modify headers or the request body
+// Fulfill the request with a mock response
+// Abort the request
+// The route function receives a Route object.
 
 
 
@@ -124,51 +148,3 @@ test('@API Place the order', async ({page})=>
 */
 
 
-//session storage
-
-/*RS
-/Login UI  -> .json
- 
-//test browser-> .json , cart-,order, orderdetails,orderhistory
-const { test, expect } = require('@playwright/test');
-let webContext;
- 
-test.beforeAll(async ({ browser }) => {
-    const context = await browser.newContext();
-    const page = await context.newPage();
-    await page.goto("https://rahulshettyacademy.com/client");
-    await page.locator("#userEmail").fill("rahulshettyw@gmail.com");
-    await page.locator("#userPassword").fill("Learning@830$3mK3");
-    await page.locator("[value='Login']").click();
-    await page.waitForLoadState('networkidle');
-    await context.storageState({ path: 'state.json' });
-    webContext = await browser.newContext({ storageState: 'state.json' });
- 
- 
- 
- 
-})
- 
-test('@Client App login', async () => {
-    
-    const email = "rahulshettyw@gmail.com";
-    const productName = 'ZARA COAT 3';
-    const page = await webContext.newPage();
-    await page.goto("https://rahulshettyacademy.com/client");
-    const products = page.locator(".card-body");
-    const titles = await page.locator(".card-body b").allTextContents();
-    console.log(titles);
-    const count = await products.count();
-    for (let i = 0; i < count; ++i) {
-        if (await products.nth(i).locator("b").textContent() === productName) {
-            //add to cart
-            await products.nth(i).locator("text= Add To Cart").click();
-            break;
-        }
-    }
-    
- 
- 
-});
- 
-*/

@@ -1,9 +1,11 @@
+///////https://www.careerraah.com/generic-interview-questions -HR
 // const {test} = require ('@playwright/test')
+
 //or
 import {test, expect} from '@playwright/test';
 //element handle - https://playwright.dev/docs/api/class-elementhandle
 //all methods/commands - https://playwright.dev/docs/api/class-locator
-
+//interview preps https://rahulshettyacademy.com/interview-questions/playwright-javascript-typescript
 //test from @playwright/test is Playwright Test’s function for defining tests and hooks:
 
 test.skip('first playwright test', async function({browser}){      // playwrights browser fixture we are using to invoke browser
